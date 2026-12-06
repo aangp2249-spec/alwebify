@@ -1,5 +1,5 @@
 /* =========================================================
-   Alwebify — fungsi bersama
+   ALwebify — fungsi bersama
    - Bahasa ID/EN: teks Inggris ada di atribut data-en pada HTML
    - Nomor WhatsApp: ubah konstanta WA di bawah
    ========================================================= */
@@ -51,7 +51,7 @@ const waUrl = text => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text
 function setWaLinks() {
   $$('[data-wa]').forEach(a => {
     const custom = a.dataset.waText;
-    a.href = waUrl(custom || L('Halo Alwebify, saya mau konsultasi pembuatan website.', 'Hi Alwebify, I would like to discuss building a website.'));
+    a.href = waUrl(custom || L('Halo ALwebify, saya mau konsultasi pembuatan website.', 'Hi ALwebify, I would like to discuss building a website.'));
     a.target = '_blank'; a.rel = 'noopener';
   });
   $$('[data-wa-show]').forEach(el => (el.textContent = WA_SHOW));
@@ -160,7 +160,7 @@ const ICON = {
 let shortlist = (() => { try { return JSON.parse(localStorage.getItem('alw_tema2') || '[]').filter(byKey); } catch (e) { return []; } })();
 const saveShort = () => { try { localStorage.setItem('alw_tema2', JSON.stringify(shortlist)); } catch (e) {} };
 const themeLabel = k => { const t = byKey(k); return t ? L('Tema ', 'Theme ') + t.n : k; };
-const pickMsg = ks => L('Halo Alwebify, saya tertarik dengan tema: ', 'Hi Alwebify, I like these themes: ') + ks.map(themeLabel).join(', ') + L('. Bisa dibantu konsultasi?', '. Could we discuss my website?');
+const pickMsg = ks => L('Halo ALwebify, saya tertarik dengan tema: ', 'Hi ALwebify, I like these themes: ') + ks.map(themeLabel).join(', ') + L('. Bisa dibantu konsultasi?', '. Could we discuss my website?');
 function toggleShort(k) {
   shortlist = shortlist.includes(k) ? shortlist.filter(x => x !== k) : [...shortlist, k];
   saveShort(); renderShort();
@@ -421,8 +421,8 @@ if (form) {
     const tema = tsel.value ? themeLabel(tsel.value) : L('Belum memilih', 'Not chosen yet');
     const extra = shortlist.length > 1 ? '\n' + L('Tema lain yang saya suka: ', 'Other themes I like: ') + shortlist.map(themeLabel).join(', ') : '';
     const msg = L(
-      `Halo Alwebify, saya ${nama}${usaha ? ` dari ${usaha}` : ''}.\nLayanan: ${lay}\nTema: ${tema}${extra}\n\n${form.pesan.value.trim() || 'Mohon info lebih lanjut.'}`,
-      `Hi Alwebify, I'm ${nama}${usaha ? ` from ${usaha}` : ''}.\nService: ${lay}\nTheme: ${tema}${extra}\n\n${form.pesan.value.trim() || 'Please send me more information.'}`
+      `Halo ALwebify, saya ${nama}${usaha ? ` dari ${usaha}` : ''}.\nLayanan: ${lay}\nTema: ${tema}${extra}\n\n${form.pesan.value.trim() || 'Mohon info lebih lanjut.'}`,
+      `Hi ALwebify, I'm ${nama}${usaha ? ` from ${usaha}` : ''}.\nService: ${lay}\nTheme: ${tema}${extra}\n\n${form.pesan.value.trim() || 'Please send me more information.'}`
     );
     window.open(waUrl(msg), '_blank', 'noopener');
   });
